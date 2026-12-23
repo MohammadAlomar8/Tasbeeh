@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>مسبحة · DAANA Pearl Tasbeeh</title>
+
+  <!-- PWA / Full-Screen Add-to-Home-Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مسبحة" />
+  <meta name="application-name" content="مسبحة" />
+  <meta name="theme-color" content="#050505" />
+
+  <!-- Inline SVG Favicon & Apple Touch Icon Fallback -->
+  <link id="faviconSvg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23050505'/%3E%3Crect x='8' y='8' width='164' height='164' rx='32' fill='none' stroke='%23c9a96e' stroke-opacity='0.28' stroke-width='2'/%3E%3Cline x1='90' y1='14' x2='90' y2='166' stroke='%23d9d1c5' stroke-width='4' stroke-linecap='round' opacity='0.75'/%3E%3Cdefs%3E%3CradialGradient id='p' cx='35%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='40%25' stop-color='%23e8dfd1'/%3E%3Cstop offset='78%25' stop-color='%23b7aa96'/%3E%3Cstop offset='100%25' stop-color='%2350483f'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='90' cy='46' r='22' fill='url(%23p)'/%3E%3Ccircle cx='90' cy='90' r='22' fill='url(%23p)'/%3E%3Ccircle cx='90' cy='134' r='22' fill='url(%23p)'/%3E%3Ccircle cx='90' cy='68' r='3' fill='%23c9a96e' opacity='0.8'/%3E%3Ccircle cx='90' cy='112' r='3' fill='%23c9a96e' opacity='0.8'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23050505'/%3E%3Cline x1='90' y1='14' x2='90' y2='166' stroke='%23d9d1c5' stroke-width='4' opacity='0.75'/%3E%3Ccircle cx='90' cy='46' r='22' fill='%23ebe2d4'/%3E%3Ccircle cx='90' cy='90' r='22' fill='%23ebe2d4'/%3E%3Ccircle cx='90' cy='134' r='22' fill='%23ebe2d4'/%3E%3C/svg%3E" />
+
+  <!-- Dynamic Manifest Placeholder (populated via Blob URL on load) -->
+  <link id="appManifest" rel="manifest" />
+
+  <title>DAANA · Pearl Tasbeeh & Dhikr</title>
+
+  <!-- Google Fonts with graceful system fallbacks so the app works instantly offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & MATERIAL THEMES
+       ===================================================================== */
+    :root {
+      --bg: #000000;
+      --text-main: #f2ede4;
+      --text-soft: rgba(242, 237, 228, 0.56);
+      --text-dim: rgba(242, 237, 228, 0.36);
+      --gold: #c9a96e;
+      --gold-glow: rgba(201, 169, 110, 0.45);
+      --panel-bg: rgba(14, 14, 14, 0.94);
+      --border-subtle: rgba(242, 237, 228, 0.12);
+
+      /* Responsive bead geometry */
+      --bead-size: clamp(74px, 19vw, 108px);
+      --bead-step: calc(var(--bead-size) * 0.96);
+      --center-gap: clamp(92px, 19vh, 138px);
+
+      /* Default Material: Pearl */
+      --cord-a: #d9d1c5;
+      --cord-b: #5c544b;
+      --b-spec: rgba(255, 255, 255, 0.95);
+      --b-core: #f3ede2;
+      --b-mid: #d3c9b9;
+      --b-edge: #655d53;
+      --b-bounce: rgba(226, 206, 176, 0.38);
+      --b-rim: rgba(255, 250, 240, 0.18);
+    }
+
+    body[data-material="obsidian"] {
+      --cord-a: #7a7e87;
+      --cord-b: #25272c;
+      --b-spec: rgba(255, 255, 255, 0.58);
+      --b-core: #353840;
+      --b-mid: #17181c;
+      --b-edge: #050506;
+      --b-bounce: rgba(140, 150, 175, 0.22);
+      --b-rim: rgba(255, 255, 255, 0.14);
+    }
+
+    body[data-material="emerald"] {
+      --cord-a: #9eb8ab;
+      --cord-b: #2c4037;
+      --b-spec: rgba(220, 255, 238, 0.82);
+      --b-core: #3d9175;
+      --b-mid: #1b4f3f;
+      --b-edge: #081c16;
+      --b-bounce: rgba(98, 202, 162, 0.32);
+      --b-rim: rgba(180, 245, 215, 0.18);
+    }
+
+    body[data-material="amber"] {
+      --cord-a: #cfb286;
+      --cord-b: #523b1e;
+      --b-spec: rgba(255, 246, 214, 0.90);
+      --b-core: #d8a056;
+      --b-mid: #8e5921;
+      --b-edge: #2e1906;
+      --b-bounce: rgba(242, 189, 102, 0.40);
+      --b-rim: rgba(255, 224, 168, 0.22);
+    }
+
+    body[data-material="rose"] {
+      --cord-a: #cdb5b9;
+      --cord-b: #543e42;
+      --b-spec: rgba(255, 242, 245, 0.90);
+      --b-core: #e0bcc1;
+      --b-mid: #a3767e;
+      --b-edge: #3d262b;
+      --b-bounce: rgba(235, 186, 196, 0.38);
+      --b-rim: rgba(255, 225, 232, 0.20);
+    }
+
+    /* =====================================================================
+       RESET & BASE
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       MAIN LAYOUT STAGE (Asymmetric 2-Column)
+       ===================================================================== */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr clamp(138px, 39vw, 230px);
+      align-items: center;
+      padding: 0 0 0 clamp(20px, 5.5vw, 64px);
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    /* Soft top & bottom fade vignettes */
+    .vignette {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 13vh;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .vignette.top {
+      top: 0;
+      background: linear-gradient(to bottom, #000000 0%, rgba(0,0,0,0.78) 42%, rgba(0,0,0,0) 100%);
+    }
+    .vignette.bottom {
+      bottom: 0;
+      background: linear-gradient(to top, #000000 0%, rgba(0,0,0,0.88) 48%, rgba(0,0,0,0) 100%);
+    }
+
+    /* =====================================================================
+       LEFT COLUMN: BRAND, DHIKR & COUNTER
+       ===================================================================== */
+    .left-col {
+      position: relative;
+      z-index: 20;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-right: 12px;
+      padding-bottom: 52px;
+    }
+
+    .brand-label {
+      position: absolute;
+      top: calc(clamp(26px, 5.5vh, 48px) + env(safe-area-inset-top, 0px));
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(10px, 2.6vw, 11.5px);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+    .brand-label:hover {
+      color: var(--text-main);
+    }
+    .brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--b-core);
+      box-shadow: 0 0 8px var(--b-bounce);
+    }
+
+    .dhikr-meaning {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(16px, 3.8vw, 22px);
+      line-height: 1.3;
+      color: rgba(242, 237, 228, 0.58);
+      margin-bottom: clamp(4px, 1vh, 10px);
+    }
+
+    .dhikr-arabic {
+      font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+      font-weight: 400;
+      font-size: clamp(32px, 7.6vw, 56px);
+      line-height: 1.5;
+      color: var(--text-main);
+      direction: rtl;
+      text-align: right;
+      margin-bottom: clamp(4px, 1vh, 10px);
+      text-shadow: 0 2px 24px rgba(242, 237, 228, 0.08);
+    }
+
+    .dhikr-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: rgba(242, 237, 228, 0.62);
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(9.5px, 2.3vw, 11px);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 6px 0;
+      margin-bottom: clamp(22px, 4.5vh, 40px);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .dhikr-trigger:hover {
+      color: var(--gold);
+    }
+    .dhikr-trigger svg {
+      width: 11px;
+      height: 11px;
+      opacity: 0.75;
+    }
+
+    /* Counter Cluster */
+    .counter-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: clamp(96px, 24vw, 152px);
+      padding-left: clamp(2px, 2vw, 16px);
+    }
+
+    .counter-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(72px, 17vw, 124px);
+      line-height: 0.9;
+      color: var(--text-main);
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: -0.02em;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .counter-value.bump {
+      transform: scale(1.06);
+      opacity: 0.86;
+    }
+
+    .target-label {
+      margin-top: clamp(10px, 1.8vh, 16px);
+      font-size: clamp(9.5px, 2.2vw, 11px);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      background: transparent;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .target-label:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .diamonds {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: clamp(10px, 1.6vh, 14px);
+    }
+    .diamond {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      border: 1px solid rgba(242, 237, 228, 0.36);
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+    .diamond.filled {
+      background: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 10px var(--gold-glow);
+      transform: rotate(45deg) scale(1.1);
+    }
+
+    /* =====================================================================
+       RIGHT COLUMN: VERTICAL 3D TASBEEH
+       ===================================================================== */
+    .tasbih-col {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cord {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      background-image: repeating-linear-gradient(
+        135deg,
+        var(--cord-a) 0px,
+        var(--cord-a) 2.2px,
+        var(--cord-b) 2.2px,
+        var(--cord-b) 4.4px
+      );
+      box-shadow:
+        inset -1px 0 1px rgba(0,0,0,0.55),
+        inset 1px 0 1px rgba(255,255,255,0.22);
+      z-index: 1;
+    }
+
+    .ripple {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--bead-size);
+      height: var(--bead-size);
+      margin-left: calc(var(--bead-size) / -2);
+      margin-top: calc(var(--bead-size) / -2);
+      border-radius: 50%;
+      border: 1px solid rgba(242, 237, 228, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ripple.go {
+      animation: rippleOut 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes rippleOut {
+      0% { transform: scale(0.75); opacity: 0.45; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .strand {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .bead {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--bead-size);
+      height: var(--bead-size);
+      margin-left: calc(var(--bead-size) / -2);
+      margin-top: calc(var(--bead-size) / -2);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 31% 24%, var(--b-spec) 0%, rgba(255,255,255,0.28) 15%, transparent 40%),
+        radial-gradient(circle at 64% 82%, var(--b-bounce) 0%, transparent 46%),
+        radial-gradient(circle at 38% 32%, var(--b-core) 0%, var(--b-mid) 56%, var(--b-edge) 100%);
+      box-shadow:
+        inset -9px -13px 22px rgba(0, 0, 0, 0.56),
+        inset 3px 4px 12px var(--b-rim),
+        0 18px 34px -4px rgba(0, 0, 0, 0.9),
+        0 4px 10px rgba(0, 0, 0, 0.72);
+      will-change: transform, opacity;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+    .bead.instant {
+      transition: none !important;
+    }
+    /* Subtle cord holes */
+    .bead::before,
+    .bead::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14%;
+      height: 5%;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      filter: blur(1px);
+    }
+    .bead::before { top: 0; opacity: 0.4; }
+    .bead::after { bottom: 0; opacity: 0.5; }
+
+    /* Visual haptic micro-bounce when bead impacts top group */
+    @keyframes beadImpact {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    .strand.thump {
+      animation: beadImpact 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cycleGlow {
+      0% { box-shadow: inset 0 0 0 rgba(201,169,110,0); }
+      45% { box-shadow: inset 0 0 48px rgba(201,169,110,0.16); }
+      100% { box-shadow: inset 0 0 0 rgba(201,169,110,0); }
+    }
+    .stage.cycle-done {
+      animation: cycleGlow 0.7s ease-out;
+    }
+
+    /* =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      top: calc(clamp(20px, 4vh, 32px) + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(16, 16, 16, 0.92);
+      border: 1px solid rgba(201, 169, 110, 0.38);
+      color: var(--gold);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       BOTTOM FLOATING CONTROL BAR
+       ===================================================================== */
+    .control-bar {
+      position: fixed;
+      bottom: calc(clamp(16px, 3vh, 26px) + env(safe-area-inset-bottom, 0px));
+      left: clamp(16px, 5vw, 64px);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 16, 16, 0.72);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 6px 8px;
+      border-radius: 999px;
+    }
+
+    .ctrl-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(242, 237, 228, 0.52);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+    }
+    .ctrl-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .ctrl-btn.active {
+      color: var(--gold);
+      border-color: rgba(201, 169, 110, 0.32);
+      background: rgba(201, 169, 110, 0.08);
+    }
+    .ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* =====================================================================
+       DARK GLASS MODALS
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 82dvh;
+      overflow-y: auto;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(242, 237, 228, 0.08);
+    }
+    .modal-title {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .modal-close:hover {
+      color: var(--text-main);
+    }
+
+    .dhikr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dhikr-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .dhikr-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .dhikr-item.active {
+      background: rgba(201, 169, 110, 0.09);
+      border-color: rgba(201, 169, 110, 0.34);
+    }
+    .dhikr-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .dhikr-item-tr {
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+    .dhikr-item-mean {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+    .dhikr-item-count {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+    .dhikr-item-ar {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 21px;
+      color: var(--text-main);
+      direction: rtl;
+      white-space: nowrap;
+    }
+
+    .dashed-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px dashed rgba(242, 237, 228, 0.24);
+      background: transparent;
+      color: var(--gold);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .dashed-btn:hover {
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    .material-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .material-card {
+      background: #141414;
+      border: 1px solid rgba(242, 237, 228, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .material-card.active {
+      border-color: var(--gold);
+      background: rgba(201, 169, 110, 0.08);
+    }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+    .field input {
+      width: 100%;
+      background: #161616;
+      border: 1px solid rgba(242, 237, 228, 0.14);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+    .field input.ar {
+      font-family: 'Amiri', serif;
+      font-size: 21px;
+      direction: rtl;
+    }
+    .field input:focus {
+      border-color: rgba(201, 169, 110, 0.6);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gold);
+      color: #080808;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .row-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ghost-btn, .danger-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .ghost-btn {
+      background: transparent;
+      border: 1px solid rgba(242, 237, 228, 0.18);
+      color: var(--text-soft);
+    }
+    .danger-btn {
+      background: rgba(215, 85, 85, 0.14);
+      border: 1px solid rgba(215, 85, 85, 0.42);
+      color: #f3a4a4;
+    }
+  </style>
+</head>
+<body data-material="pearl">
+
+  <!-- Soft Edge Vignettes -->
+  <div class="vignette top"></div>
+  <div class="vignette bottom"></div>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast">Cycle Complete</div>
+
+  <!-- Main Tap Stage -->
+  <main id="stage" class="stage" aria-label="Tap anywhere to count">
+
+    <!-- Left Content Area -->
+    <section class="left-col">
+      <button id="brandBtn" class="brand-label" type="button" aria-label="Choose bead material">
+        <span class="brand-dot"></span>
+        <span id="brandText">DAANA · PEARL</span>
+      </button>
+
+      <p id="dhikrMeaning" class="dhikr-meaning">I seek Allah’s forgiveness</p>
+      <h1 id="dhikrArabic" class="dhikr-arabic">أَسْتَغْفِرُ اللَّهَ</h1>
+
+      <button id="dhikrBtn" class="dhikr-trigger" type="button" aria-haspopup="dialog">
+        <span id="dhikrTranslit">ASTAGHFIRULLAH</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div class="counter-block">
+        <div id="counterValue" class="counter-value">0</div>
+        <button id="targetLabel" class="target-label" type="button" title="Switch target">OF 100</button>
+        <div id="diamonds" class="diamonds" aria-label="Cycle progress">
+          <span class="diamond"></span>
+          <span class="diamond"></span>
+          <span class="diamond"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Vertical Tasbeeh Column -->
+    <section class="tasbih-col" aria-hidden="true">
+      <div class="cord"></div>
+      <div id="ripple" class="ripple"></div>
+      <div id="strand" class="strand"></div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom Control Bar -->
+  <nav class="control-bar" aria-label="Controls">
+    <!-- 1. Sound Toggle -->
+    <button id="soundBtn" class="ctrl-btn active" type="button" title="Sound" aria-label="Toggle sound">
+      <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg id="iconSoundOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <!-- 2. Vibration / Haptics Toggle -->
+    <button id="hapticBtn" class="ctrl-btn active" type="button" title="Vibration" aria-label="Toggle vibration">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="4" width="10" height="16" rx="2"></rect>
+        <path d="M3 8v8"></path>
+        <path d="M21 8v8"></path>
+      </svg>
+    </button>
+
+    <!-- 3. Material Selector -->
+    <button id="materialBtn" class="ctrl-btn" type="button" title="Bead Material" aria-label="Select bead material">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="7"></circle>
+        <circle cx="9.5" cy="9.5" r="1.5"></circle>
+      </svg>
+    </button>
+
+    <!-- 4. Target Switcher -->
+    <button id="targetBtn" class="ctrl-btn" type="button" title="Target (33 / 99 / 100 / ∞)" aria-label="Switch target count">100</button>
+
+    <!-- 5. Reset Counter -->
+    <button id="resetBtn" class="ctrl-btn" type="button" title="Reset" aria-label="Reset current counter">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- MODAL: Dhikr Selector -->
+  <div id="dhikrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Select Dhikr">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">Select Dhikr</span>
+        <button class="modal-close" type="button" data-close="dhikrModal">&times;</button>
+      </div>
+      <div id="dhikrList" class="dhikr-list"></div>
+      <button id="openCustomBtn" class="dashed-btn" type="button">+ Add Custom Dhikr</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Custom Dhikr -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Add Custom Dhikr">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">Custom Dhikr</span>
+        <button class="modal-close" type="button" data-close="customModal">&times;</button>
+      </div>
+      <form id="customForm">
+        <div class="field">
+          <label for="cArabic">Arabic Text</label>
+          <input id="cArabic" class="ar" type="text" placeholder="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ" required />
+        </div>
+        <div class="field">
+          <label for="cTranslit">Transliteration (optional)</label>
+          <input id="cTranslit" type="text" placeholder="LA HAWLA WALA QUWWATA ILLA BILLAH" />
+        </div>
+        <div class="field">
+          <label for="cMeaning">English Meaning (optional)</label>
+          <input id="cMeaning" type="text" placeholder="There is no power except through Allah" />
+        </div>
+        <div class="field">
+          <label for="cTarget">Target Count</label>
+          <input id="cTarget" type="number" min="1" max="10000" value="33" required />
+        </div>
+        <button class="primary-btn" type="submit">Save & Select</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Material Selector -->
+  <div id="materialModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Bead Material">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">Bead Material</span>
+        <button class="modal-close" type="button" data-close="materialModal">&times;</button>
+      </div>
+      <div id="materialGrid" class="material-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Reset Confirmation -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Reset Counter">
+    <div class="modal-card" style="max-width:340px;">
+      <div class="modal-head">
+        <span class="modal-title">Reset Counter</span>
+        <button class="modal-close" type="button" data-close="resetModal">&times;</button>
+      </div>
+      <p style="font-size:13px; color:rgba(242,237,228,0.68); line-height:1.5;">
+        Reset the count for the current dhikr back to 0?
+      </p>
+      <div class="row-btns">
+        <button class="ghost-btn" type="button" data-close="resetModal">Cancel</button>
+        <button id="confirmResetBtn" class="danger-btn" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'daana_tasbeeh_v2';
+
+      var DEFAULT_ADHKAR = [
+        { id: 'istighfar', arabic: 'أَسْتَغْفِرُ اللَّهَ', translit: 'ASTAGHFIRULLAH', meaning: "I seek Allah's forgiveness", target: 100 },
+        { id: 'subhanallah', arabic: 'سُبْحَانَ اللَّهِ', translit: 'SUBHANALLAH', meaning: 'Glory be to Allah', target: 33 },
+        { id: 'alhamdulillah', arabic: 'الْحَمْدُ لِلَّهِ', translit: 'ALHAMDULILLAH', meaning: 'All praise is due to Allah', target: 33 },
+        { id: 'allahuakbar', arabic: 'اللَّهُ أَكْبَرُ', translit: 'ALLAHU AKBAR', meaning: 'Allah is the Greatest', target: 34 },
+        { id: 'tahlil', arabic: 'لَا إِلَٰهَ إِلَّا اللَّهُ', translit: 'LA ILAHA ILLALLAH', meaning: 'There is no god but Allah', target: 100 },
+        { id: 'salawat', arabic: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', translit: "ALLAHUMMA SALLI 'ALA MUHAMMAD", meaning: 'Peace and blessings upon Muhammad', target: 100 }
+      ];
+
+      var MATERIALS = [
+        { id: 'pearl', label: 'PEARL', swatch: 'radial-gradient(circle at 32% 28%, #fff 0%, #d8cfc0 58%, #685f54 100%)' },
+        { id: 'obsidian', label: 'OBSIDIAN', swatch: 'radial-gradient(circle at 32% 28%, #777b85 0%, #191a1e 58%, #040405 100%)' },
+        { id: 'emerald', label: 'EMERALD', swatch: 'radial-gradient(circle at 32% 28%, #bdf7df 0%, #1e5b48 58%, #081c16 100%)' },
+        { id: 'amber', label: 'AMBER', swatch: 'radial-gradient(circle at 32% 28%, #ffedc2 0%, #9b6224 58%, #2e1906 100%)' },
+        { id: 'rose', label: 'ROSE QUARTZ', swatch: 'radial-gradient(circle at 32% 28%, #fff0f4 0%, #a57780 58%, #3d262b 100%)' }
+      ];
+
+      var TARGET_OPTIONS = [33, 99, 100, 0]; // 0 = infinity (open count)
+
+      /* Safe State Persistence */
+      var state = {
+        activeId: 'istighfar',
+        counts: {},
+        cycles: 0,
+        target: 100,
+        material: 'pearl',
+        sound: true,
+        haptics: true,
+        custom: []
+      };
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.activeId = parsed.activeId || state.activeId;
+            state.counts = (parsed.counts && typeof parsed.counts === 'object') ? parsed.counts : {};
+            state.cycles = typeof parsed.cycles === 'number' ? parsed.cycles : 0;
+            state.target = typeof parsed.target === 'number' ? parsed.target : 100;
+            state.material = parsed.material || 'pearl';
+            state.sound = parsed.sound !== false;
+            state.haptics = parsed.haptics !== false;
+            state.custom = Array.isArray(parsed.custom) ? parsed.custom : [];
+          }
+        } catch (err) {
+          /* ignore storage errors */
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          /* ignore storage errors */
+        }
+      }
+
+      function allAdhkar() {
+        return DEFAULT_ADHKAR.concat(state.custom);
+      }
+
+      function currentDhikr() {
+        var list = allAdhkar();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === state.activeId) return list[i];
+        }
+        return list[0];
+      }
+
+      function currentCount() {
+        return state.counts[state.activeId] || 0;
+      }
+
+      /* DOM Elements */
+      var stage = document.getElementById('stage');
+      var brandBtn = document.getElementById('brandBtn');
+      var brandText = document.getElementById('brandText');
+      var dhikrMeaning = document.getElementById('dhikrMeaning');
+      var dhikrArabic = document.getElementById('dhikrArabic');
+      var dhikrTranslit = document.getElementById('dhikrTranslit');
+      var dhikrBtn = document.getElementById('dhikrBtn');
+      var counterValue = document.getElementById('counterValue');
+      var targetLabel = document.getElementById('targetLabel');
+      var diamondsEl = document.getElementById('diamonds');
+      var strand = document.getElementById('strand');
+      var ripple = document.getElementById('ripple');
+      var toast = document.getElementById('toast');
+
+      var soundBtn = document.getElementById('soundBtn');
+      var iconSoundOn = document.getElementById('iconSoundOn');
+      var iconSoundOff = document.getElementById('iconSoundOff');
+      var hapticBtn = document.getElementById('hapticBtn');
+      var materialBtn = document.getElementById('materialBtn');
+      var targetBtn = document.getElementById('targetBtn');
+      var resetBtn = document.getElementById('resetBtn');
+
+      var dhikrModal = document.getElementById('dhikrModal');
+      var dhikrList = document.getElementById('dhikrList');
+      var openCustomBtn = document.getElementById('openCustomBtn');
+      var customModal = document.getElementById('customModal');
+      var customForm = document.getElementById('customForm');
+      var materialModal = document.getElementById('materialModal');
+      var materialGrid = document.getElementById('materialGrid');
+      var resetModal = document.getElementById('resetModal');
+      var confirmResetBtn = document.getElementById('confirmResetBtn');
+
+      /* =====================================================================
+         SAFE WEB AUDIO ENGINE
+         ===================================================================== */
+      var audioCtx = null;
+      var AUDIO_PROFILES = {
+        pearl:    { freq: 680, end: 210, q: 2.2, band: 1600, slide: 1150, gain: 0.22 },
+        obsidian: { freq: 1150, end: 360, q: 3.6, band: 2700, slide: 1900, gain: 0.16 },
+        emerald:  { freq: 560, end: 175, q: 2.0, band: 1400, slide: 1050, gain: 0.21 },
+        amber:    { freq: 390, end: 120, q: 1.5, band: 960,  slide: 820,  gain: 0.24 },
+        rose:     { freq: 860, end: 260, q: 2.8, band: 2100, slide: 1500, gain: 0.18 }
+      };
+
+      function getAudio() {
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+        } catch (err) {
+          audioCtx = null;
+        }
+        return audioCtx;
+      }
+
+      function playBeadSound() {
+        if (!state.sound) return;
+        try {
+          var ctx = getAudio();
+          if (!ctx) return;
+
+          var p = AUDIO_PROFILES[state.material] || AUDIO_PROFILES.pearl;
+          var now = ctx.currentTime;
+          var jitter = 0.94 + Math.random() * 0.12;
+
+          /* 1. Soft sliding cord friction swoosh */
+          var swooshDur = 0.05;
+          var bufLen = Math.floor(ctx.sampleRate * swooshDur);
+          var buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          var data = buf.getChannelData(0);
+          for (var i = 0; i < bufLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          }
+          var noise = ctx.createBufferSource();
+          noise.buffer = buf;
+
+          var nFilter = ctx.createBiquadFilter();
+          nFilter.type = 'bandpass';
+          nFilter.frequency.setValueAtTime(p.slide * 0.75, now);
+          nFilter.frequency.exponentialRampToValueAtTime(p.slide * 1.35, now + swooshDur);
+          nFilter.Q.setValueAtTime(1.5, now);
+
+          var nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.001, now);
+          nGain.gain.linearRampToValueAtTime(0.04, now + 0.012);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + swooshDur);
+
+          noise.connect(nFilter);
+          nFilter.connect(nGain);
+          nGain.connect(ctx.destination);
+          noise.start(now);
+          noise.stop(now + swooshDur);
+
+          /* 2. Organic ceramic/stone clack ~55ms later */
+          var hit = now + 0.055;
+          var osc = ctx.createOscillator();
+          var filter = ctx.createBiquadFilter();
+          var gain = ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(p.freq * jitter, hit);
+          osc.frequency.exponentialRampToValueAtTime(p.end * jitter, hit + 0.048);
+
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(p.band * jitter, hit);
+          filter.Q.setValueAtTime(p.q, hit);
+
+          gain.gain.setValueAtTime(0.001, hit);
+          gain.gain.linearRampToValueAtTime(p.gain, hit + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.001, hit + 0.06);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(hit);
+          osc.stop(hit + 0.065);
+        } catch (err) {
+          /* ignore audio errors */
+        }
+      }
+
+      function playCycleBell() {
+        if (!state.sound) return;
+        try {
+          var ctx = getAudio();
+          if (!ctx) return;
+          var now = ctx.currentTime;
+          var freqs = [523.25, 659.25, 783.99];
+          freqs.forEach(function (f, idx) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.08 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.08 + 0.85);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.9);
+          });
+        } catch (err) {}
+      }
+
+      function playResetTick() {
+        if (!state.sound) return;
+        try {
+          var ctx = getAudio();
+          if (!ctx) return;
+          var now = ctx.currentTime;
+          [0, 0.085].forEach(function (offset) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(580, now + offset);
+            osc.frequency.exponentialRampToValueAtTime(260, now + offset + 0.03);
+            gain.gain.setValueAtTime(0.001, now + offset);
+            gain.gain.linearRampToValueAtTime(0.11, now + offset + 0.003);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.04);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.045);
+          });
+        } catch (err) {}
+      }
+
+      function vibrate(pattern) {
+        if (!state.haptics) return;
+        try {
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (err) {}
+      }
+
+      /* =====================================================================
+         VERTICAL BEAD ENGINE (3 top, 3 bottom)
+         ===================================================================== */
+      var SLOTS = [-3, -2, -1, 1, 2, 3];
+      var beadEls = [];
+      var busy = false;
+
+      function slotStyle(slot) {
+        var halfGap = 'var(--center-gap) / 2';
+        var step = 'var(--bead-step)';
+        var size = 'var(--bead-size)';
+        var y = '0px';
+        var op = 1;
+        var sc = 1;
+
+        if (slot === -1) { y = 'calc(-1 * (' + halfGap + ') - (' + size + ' * 0.36))'; op = 0.98; }
+        else if (slot === -2) { y = 'calc(-1 * (' + halfGap + ') - (' + size + ' * 0.36) - (' + step + '))'; op = 0.92; }
+        else if (slot === -3) { y = 'calc(-1 * (' + halfGap + ') - (' + size + ' * 0.36) - (' + step + ' * 2))'; op = 0.62; }
+        else if (slot <= -4) { y = 'calc(-1 * (' + halfGap + ') - (' + size + ' * 0.36) - (' + step + ' * 3))'; op = 0; sc = 0.92; }
+        else if (slot === 1) { y = 'calc((' + halfGap + ') + (' + size + ' * 0.36))'; op = 0.98; }
+        else if (slot === 2) { y = 'calc((' + halfGap + ') + (' + size + ' * 0.36) + (' + step + '))'; op = 0.92; }
+        else if (slot === 3) { y = 'calc((' + halfGap + ') + (' + size + ' * 0.36) + (' + step + ' * 2))'; op = 0.62; }
+        else if (slot >= 4) { y = 'calc((' + halfGap + ') + (' + size + ' * 0.36) + (' + step + ' * 3))'; op = 0; sc = 0.92; }
+
+        return { transform: 'translate3d(0,' + y + ',0) scale(' + sc + ')', opacity: op };
+      }
+
+      function placeBead(el, slot, instant) {
+        if (instant) el.classList.add('instant');
+        else el.classList.remove('instant');
+        var st = slotStyle(slot);
+        el.style.transform = st.transform;
+        el.style.opacity = st.opacity;
+        el.dataset.slot = String(slot);
+        if (instant) {
+          void el.offsetWidth;
+          el.classList.remove('instant');
+        }
+      }
+
+      function initBeads() {
+        strand.innerHTML = '';
+        beadEls = [];
+        SLOTS.forEach(function (slot) {
+          var el = document.createElement('div');
+          el.className = 'bead';
+          placeBead(el, slot, true);
+          strand.appendChild(el);
+          beadEls.push(el);
+        });
+      }
+
+      function slideUp() {
+        if (busy) return;
+        busy = true;
+
+        var incoming = document.createElement('div');
+        incoming.className = 'bead';
+        placeBead(incoming, 4, true);
+        strand.appendChild(incoming);
+        beadEls.push(incoming);
+
+        beadEls.forEach(function (el) {
+          var cur = parseInt(el.dataset.slot, 10);
+          var next = (cur === 1) ? -1 : cur - 1;
+          placeBead(el, next, false);
+        });
+
+        setTimeout(function () {
+          beadEls = beadEls.filter(function (el) {
+            if (parseInt(el.dataset.slot, 10) <= -4) {
+              el.remove();
+              return false;
+            }
+            return true;
+          });
+          busy = false;
+        }, 320);
+      }
+
+      /* =====================================================================
+         UI RENDER & TOAST
+         ===================================================================== */
+      var toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 1900);
+      }
+
+      function renderUI(animatePop) {
+        var d = currentDhikr();
+        var m = MATERIALS.find(function (x) { return x.id === state.material; }) || MATERIALS[0];
+
+        document.body.setAttribute('data-material', m.id);
+        brandText.textContent = 'DAANA · ' + m.label;
+
+        dhikrMeaning.textContent = d.meaning;
+        dhikrArabic.textContent = d.arabic;
+        dhikrTranslit.textContent = d.translit;
+
+        counterValue.textContent = String(currentCount());
+        if (animatePop) {
+          counterValue.classList.remove('bump');
+          void counterValue.offsetWidth;
+          counterValue.classList.add('bump');
+          setTimeout(function () { counterValue.classList.remove('bump'); }, 150);
+        }
+
+        var tText = state.target === 0 ? '∞' : String(state.target);
+        targetLabel.textContent = state.target === 0 ? 'OPEN COUNT' : 'OF ' + tText;
+        targetBtn.textContent = tText;
+
+        var filled = state.cycles % 4;
+        var nodes = diamondsEl.querySelectorAll('.diamond');
+        for (var i = 0; i < nodes.length; i++) {
+          if (i < filled || (state.cycles >= 3 && filled === 0)) {
+            nodes[i].classList.add('filled');
+          } else {
+            nodes[i].classList.remove('filled');
+          }
+        }
+
+        soundBtn.classList.toggle('active', state.sound);
+        iconSoundOn.style.display = state.sound ? 'block' : 'none';
+        iconSoundOff.style.display = state.sound ? 'none' : 'block';
+        hapticBtn.classList.toggle('active', state.haptics);
+      }
+
+      /* =====================================================================
+         CORE COUNT ACTION
+         ===================================================================== */
+      function increment() {
+        slideUp();
+        playBeadSound();
+
+        ripple.classList.remove('go');
+        void ripple.offsetWidth;
+        ripple.classList.add('go');
+
+        var nextCount = currentCount() + 1;
+        state.counts[state.activeId] = nextCount;
+        var completed = state.target > 0 && nextCount >= state.target;
+
+        setTimeout(function () {
+          strand.classList.remove('thump');
+          void strand.offsetWidth;
+          strand.classList.add('thump');
+          if (completed) {
+            vibrate([40, 50, 70, 50, 100]);
+            stage.classList.remove('cycle-done');
+            void stage.offsetWidth;
+            stage.classList.add('cycle-done');
+          } else {
+            vibrate(20);
+          }
+        }, 55);
+
+        if (completed) {
+          state.cycles += 1;
+          state.counts[state.activeId] = 0;
+          playCycleBell();
+          showToast('Cycle ' + state.cycles + ' Complete');
+        }
+
+        saveState();
+        renderUI(true);
+      }
+
+      /* =====================================================================
+         MODALS
+         ===================================================================== */
+      function openModal(el) { el.classList.add('open'); }
+      function closeModal(el) { el.classList.remove('open'); }
+      function anyModalOpen() { return !!document.querySelector('.modal-backdrop.open'); }
+
+      document.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(document.getElementById(btn.getAttribute('data-close')));
+        });
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+        bd.addEventListener('click', function (e) {
+          if (e.target === bd) closeModal(bd);
+        });
+      });
+
+      function renderDhikrList() {
+        dhikrList.innerHTML = '';
+        allAdhkar().forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dhikr-item' + (item.id === state.activeId ? ' active' : '');
+          var savedCount = state.counts[item.id] || 0;
+          btn.innerHTML =
+            '<div class="dhikr-item-info">' +
+              '<span class="dhikr-item-tr">' + item.translit + '</span>' +
+              '<span class="dhikr-item-mean">' + item.meaning + '</span>' +
+              '<span class="dhikr-item-count">Saved: ' + savedCount + ' · Target: ' + item.target + '</span>' +
+            '</div>' +
+            '<span class="dhikr-item-ar">' + item.arabic + '</span>';
+          btn.addEventListener('click', function () {
+            state.activeId = item.id;
+            state.target = item.target;
+            vibrate(14);
+            saveState();
+            renderUI(true);
+            closeModal(dhikrModal);
+          });
+          dhikrList.appendChild(btn);
+        });
+      }
+
+      function renderMaterialGrid() {
+        materialGrid.innerHTML = '';
+        MATERIALS.forEach(function (m) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'material-card' + (m.id === state.material ? ' active' : '');
+          btn.innerHTML = '<span class="swatch" style="background:' + m.swatch + '"></span><span>' + m.label + '</span>';
+          btn.addEventListener('click', function () {
+            state.material = m.id;
+            vibrate(14);
+            saveState();
+            renderUI(false);
+            playBeadSound();
+            closeModal(materialModal);
+          });
+          materialGrid.appendChild(btn);
+        });
+      }
+
+      /* =====================================================================
+         EVENT LISTENERS
+         ===================================================================== */
+      stage.addEventListener('click', function (e) {
+        if (anyModalOpen()) return;
+        if (e.target.closest('button')) return;
+        increment();
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (anyModalOpen()) {
+          if (e.key === 'Escape') {
+            var open = document.querySelector('.modal-backdrop.open');
+            if (open) closeModal(open);
+          }
+          return;
+        }
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          increment();
+        }
+      });
+
+      dhikrBtn.addEventListener('click', function () { renderDhikrList(); openModal(dhikrModal); });
+      brandBtn.addEventListener('click', function () { renderMaterialGrid(); openModal(materialModal); });
+      materialBtn.addEventListener('click', function () { renderMaterialGrid(); openModal(materialModal); });
+
+      openCustomBtn.addEventListener('click', function () {
+        closeModal(dhikrModal);
+        openModal(customModal);
+      });
+
+      customForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ar = document.getElementById('cArabic').value.trim();
+        var tr = document.getElementById('cTranslit').value.trim().toUpperCase() || 'CUSTOM DHIKR';
+        var mean = document.getElementById('cMeaning').value.trim() || 'Remembrance of Allah';
+        var tgt = Math.max(1, parseInt(document.getElementById('cTarget').value, 10) || 33);
+        if (!ar) return;
+
+        var newItem = { id: 'custom_' + Date.now(), arabic: ar, translit: tr, meaning: mean, target: tgt };
+        state.custom.push(newItem);
+        state.activeId = newItem.id;
+        state.target = tgt;
+        state.counts[newItem.id] = 0;
+        saveState();
+        renderUI(true);
+        customForm.reset();
+        closeModal(customModal);
+      });
+
+      function cycleTarget() {
+        var idx = TARGET_OPTIONS.indexOf(state.target);
+        state.target = TARGET_OPTIONS[(idx + 1) % TARGET_OPTIONS.length];
+        if (state.target > 0 && currentCount() >= state.target) {
+          state.counts[state.activeId] = 0;
+        }
+        vibrate(12);
+        saveState();
+        renderUI(false);
+      }
+
+      targetBtn.addEventListener('click', cycleTarget);
+      targetLabel.addEventListener('click', cycleTarget);
+
+      soundBtn.addEventListener('click', function () {
+        state.sound = !state.sound;
+        if (state.sound) playBeadSound();
+        saveState();
+        renderUI(false);
+      });
+
+      hapticBtn.addEventListener('click', function () {
+        state.haptics = !state.haptics;
+        if (state.haptics) vibrate(20);
+        saveState();
+        renderUI(false);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        vibrate(12);
+        openModal(resetModal);
+      });
+
+      confirmResetBtn.addEventListener('click', function () {
+        state.counts[state.activeId] = 0;
+        playResetTick();
+        vibrate([20, 40, 20]);
+        saveState();
+        renderUI(true);
+        closeModal(resetModal);
+      });
+
+      /* Boot */
+      loadState();
+      initBeads();
+      renderUI(false);
+
+      /* =====================================================================
+         PWA HOME SCREEN ICON & INLINE MANIFEST GENERATOR
+         ===================================================================== */
+      (function initPWA() {
+        try {
+          function createPearlIconDataURL(size) {
+            var canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return '';
+
+            var r = size * 0.21;
+            ctx.fillStyle = '#050505';
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(size - r, 0);
+            ctx.quadraticCurveTo(size, 0, size, r);
+            ctx.lineTo(size, size - r);
+            ctx.quadraticCurveTo(size, size, size - r, size);
+            ctx.lineTo(r, size);
+            ctx.quadraticCurveTo(0, size, 0, size - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            /* Subtle gold frame */
+            var pad = size * 0.045;
+            ctx.strokeStyle = 'rgba(201, 169, 110, 0.32)';
+            ctx.lineWidth = Math.max(1.5, size * 0.012);
+            ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+
+            /* Vertical cord */
+            var cx = size * 0.5;
+            ctx.strokeStyle = 'rgba(217, 209, 197, 0.78)';
+            ctx.lineWidth = size * 0.024;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx, size * 0.09);
+            ctx.lineTo(cx, size * 0.91);
+            ctx.stroke();
+
+            /* Three glowing pearl beads */
+            var beadR = size * 0.125;
+            var ys = [size * 0.26, size * 0.50, size * 0.74];
+            ys.forEach(function (cy) {
+              ctx.save();
+              ctx.shadowColor = 'rgba(0,0,0,0.85)';
+              ctx.shadowBlur = size * 0.06;
+              ctx.shadowOffsetY = size * 0.02;
+
+              var grad = ctx.createRadialGradient(
+                cx - beadR * 0.32, cy - beadR * 0.36, beadR * 0.06,
+                cx, cy, beadR
+              );
+              grad.addColorStop(0, '#ffffff');
+              grad.addColorStop(0.28, '#f0e8db');
+              grad.addColorStop(0.68, '#bfb29e');
+              grad.addColorStop(1, '#4f473e');
+
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(cx, cy, beadR, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            });
+
+            /* Subtle gold spacer dots */
+            ctx.fillStyle = 'rgba(201, 169, 110, 0.85)';
+            [size * 0.38, size * 0.62].forEach(function (gy) {
+              ctx.beginPath();
+              ctx.arc(cx, gy, size * 0.018, 0, Math.PI * 2);
+              ctx.fill();
+            });
+
+            return canvas.toDataURL('image/png');
+          }
+
+          var icon180 = createPearlIconDataURL(180);
+          var icon192 = createPearlIconDataURL(192);
+          var icon512 = createPearlIconDataURL(512);
+
+          if (icon180) {
+            var appleLink = document.getElementById('appleTouchIcon');
+            if (appleLink) appleLink.setAttribute('href', icon180);
+          }
+
+          var manifestObj = {
+            name: 'مسبحة - تسبيح وذكر',
+            short_name: 'مسبحة',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#050505',
+            theme_color: '#050505',
+            orientation: 'portrait',
+            icons: [
+              { src: icon192 || icon180, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512 || icon192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+
+          var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          var manifestUrl = URL.createObjectURL(blob);
+          var manifestLink = document.getElementById('appManifest');
+          if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
+        } catch (err) {
+          /* ignore PWA setup errors on restricted browsers */
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
